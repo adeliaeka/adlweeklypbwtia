@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Http\Controllers\BeritaController;
@@ -29,9 +28,10 @@ Route::get('/contact', function () {
         "title" => "Contact",
     ]);
 });
+
 Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa.index');
 Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa'])->name('mahasiswa.create');
 Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])->name('mahasiswa.insert');
-Route::get('/editmahasiswa/{id}', [MahasiswaController::class, 'editmahasiswa'])->name('mahasiswa.edit');
+Route::get('/tampildata/{id}', [MahasiswaController::class, 'getMahasiswa'])->name('tampildata');
 Route::put('/updatemahasiswa/{id}', [MahasiswaController::class, 'updatemahasiswa'])->name('mahasiswa.update');
 Route::delete('/hapusmahasiswa/{id}', [MahasiswaController::class, 'hapusmahasiswa'])->name('mahasiswa.hapus');
