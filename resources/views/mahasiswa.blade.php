@@ -14,6 +14,17 @@
         Tambah Data Mahasiswa
     </a>
 
+    <form action="{{ route('mahasiswa.index') }}" method="GET" class="mb-3">
+        <div class="input-group mt-4">
+            <input type="text" name="search" value="{{ request('search') }}"
+                   class="form-control" placeholder="Cari NIM/Nama/.......">
+            <button type="submit" class="btn btn-primary">Cari</button>
+            @if (request('search'))
+                <a href="{{ route('mahasiswa.index') }}" class="btn btn-secondary ms-2">Reset</a>
+            @endif
+        </div>
+    </form>
+
     <div class="table-responsive">
         <table class="table table-bordered table-striped">
 
@@ -33,7 +44,7 @@
             <tbody>
                 @forelse ($data as $m)
                     <tr>
-                        <th scope="row">{{ $loop->iteration }}</th>
+                        <th scope="row">{{ $data->firstItem() + $loop->index }}</th>
                         <td>{{ $m->nama }}</td>
                         <td>{{ $m->nim }}</td>
                         <td class="text-nowrap">{{ $m->prodi }}</td>
@@ -42,7 +53,7 @@
 
                         <td>
                             @if ($m->foto)
-                                <img src="{{ asset('fotomahasiswa/' . $m->foto) }}"
+                                <img src="{{ asset('images/' . $m->foto) }}"
                                      width="60" alt="Foto {{ $m->nama }}">
                             @else
                                 Belum ada foto
@@ -71,6 +82,8 @@
             </tbody>
 
         </table>
+
+        {{ $data->links('pagination::bootstrap-5') }}
     </div>
 
 </div>
