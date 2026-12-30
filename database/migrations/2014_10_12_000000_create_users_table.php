@@ -9,25 +9,17 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::create('users', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->bigInteger('nim')->unique(); 
-            $table->string('prodi');
-            $table->string('email')->unique();
-            $table->bigInteger('nohp')->unique();
-            $table->string('foto');
-            $table->timestamps();
-        });
-    }
+   public function up(): void
+{
+    Schema::table('users', function (Blueprint $table) {
+        $table->string('role', 20)->default('user')->after('password');
+    });
+}
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('users');
-    }
+public function down(): void
+{
+    Schema::table('users', function (Blueprint $table) {
+        $table->dropColumn('role');
+    });
+}
 };
